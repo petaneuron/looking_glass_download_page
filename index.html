@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌漫工坊 - 下载官网</title>
+    <style>
+        /* 全局基础样式 - 氛围感升级版 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; 
+            background-color: #fffef8; /* 奶油底色 */
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 235, 200, 0.6) 0%, rgba(255, 255, 255, 0) 50%),
+                radial-gradient(circle at 90% 80%, rgba(210, 245, 240, 0.5) 0%, rgba(255, 255, 255, 0) 45%);
+        }
+
+        /* 主体容器 */
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 左侧内容区 */
+        .left-content {
+            flex: 1;
+            padding-right: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px; 
+            font-size: 24px;     
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* 优化后的 Logo 样式 */
+        .logo-icon {
+            width: 60px;         
+            height: 60px;        
+            border-radius: 12px; 
+            margin-right: 15px;
+            object-fit: contain; 
+            display: block;      
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .slogan {
+            font-size: 56px;
+            font-weight: bold;
+            color: #111;
+            line-height: 1.5;
+            margin-bottom: 60px; 
+            letter-spacing: 3px; 
+        }
+
+        /* 下载按钮与二维码 */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            border: 2px solid #ff5231;
+            color: #ff5231;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff5231;
+            color: #fff;
+        }
+
+        .qr-code-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin-left: 10px;
+            object-fit: cover;
+        }
+
+        /* 右侧手机展示区 */
+        .right-content {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background-color: #fff;
+            border-radius: 40px;
+            border: 12px solid #222; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 强化版底部信息 */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center; 
+            font-size: 13px;
+            color: #777;
+            z-index: 999; 
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- 微信引导遮罩层样式 --- */
+        .wx-mask {
+            display: none; /* 默认隐藏 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999; /* 最高层级，盖住一切 */
+        }
+        .wx-mask-img {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 250px;
+        }
+        .wx-mask-text {
+            color: white;
+            font-size: 20px;
+            position: absolute;
+            top: 100px;
+            right: 40px;
+            text-align: right;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-content">
+            <div class="logo-area">
+                <img src="./static/logo.png" alt="logo" class="logo-icon">
+                <span>TGA-tech</span>
+            </div>
+            
+            <div class="slogan">
+                轻松创作<br>专属动漫故事
+            </div>
+
+        <div class="btn-group">
+                <a href="https://testflight.apple.com/join/78QdXNFt" class="btn">iPhone下载</a>        
+                <a href="https://testflight.apple.com/join/78QdXNFt" class="btn" id="android-btn">Android下载</a>
+                <img src="/static/qrcode.jpg" alt="扫码下载" class="qr-code-img">
+            </div>
+        </div>
+
+        <div class="right-content">
+            <div class="phone-mockup">
+                <img src="./static/phone_mockup.jpg" alt="App界面预览" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        开发者：TGA科技有限公司 版本：V0.4.0 | 应用权限 | 隐私政策
+    </div>
+
+    <div class="wx-mask" id="wx-mask">
+        <div class="wx-mask-text">
+            👆 <strong>点击右上角</strong><br>
+            选择在<strong>浏览器</strong>中打开<br>
+            即可直接下载哦~
+        </div>
+    </div>
+
+    <script>
+        // 判断是否是微信浏览器
+        function isWeixinBrowser() {
+            var ua = navigator.userAgent.toLowerCase();
+            return ua.indexOf('micromessenger') !== -1;
+        }
+
+        var androidBtn = document.getElementById('android-btn');
+        var wxMask = document.getElementById('wx-mask');
+
+        // 监听安卓下载按钮点击事件
+        androidBtn.addEventListener('click', function(e) {
+            if (isWeixinBrowser()) {
+                e.preventDefault(); // 拦截默认的下载跳转
+                wxMask.style.display = 'block'; // 显示黑色遮罩层
+            }
+        });
+
+        // 点击遮罩层任何地方，将其隐藏
+        wxMask.addEventListener('click', function() {
+            this.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
